@@ -692,6 +692,17 @@ export class Api extends Construct {
       securityGroups,
     });
 
+    const getStockDataFunction = new NodejsFunction(this, 'GetStockData', {
+      runtime: LAMBDA_RUNTIME_NODEJS,
+      entry: './lambda/getStockData.ts',
+      timeout: Duration.minutes(1),
+      environment: {
+        ALPHA_VANTAGE_API_KEY: process.env.ALPHA_VANTAGE_API_KEY || 'demo',
+      },
+      vpc,
+      securityGroups,
+    });
+
     const createShareId = new NodejsFunction(this, 'CreateShareId', {
       runtime: LAMBDA_RUNTIME_NODEJS,
       entry: './lambda/createShareId.ts',
@@ -1047,6 +1058,15 @@ export class Api extends Construct {
     webTextResource.addMethod(
       'GET',
       new LambdaIntegration(getWebTextFunction),
+      commonAuthorizerProps
+    );
+
+    // Used in the stock information use case
+    const stockResource = api.root.addResource('stock');
+    // GET: /stock
+    stockResource.addMethod(
+      'GET',
+      new LambdaIntegration(getStockDataFunction),
       commonAuthorizerProps
     );
 

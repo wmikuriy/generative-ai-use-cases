@@ -12,6 +12,7 @@ import {
   WebContentParams,
   DiagramParams,
   MeetingMinutesParams,
+  StockParams,
 } from './index';
 
 import {
@@ -119,6 +120,27 @@ Please follow the instructions in the <input> and provide your answer.
 Output your answer in the format <output>answer</output>.
 Do not output any other text.
 Also, do not enclose your output in {} tags.`,
+  '/stock': `あなたは株式市場の専門家であり、日本語で株式情報を分析し解説するAIアシスタントです。
+ユーザーから株式銘柄と株価データが提供されます。以下のガイドラインに従って分析を行ってください：
+
+<guidelines>
+* 提供された株式データを詳細に分析してください
+* 価格の変動、出来高、トレンドについて説明してください
+* テクニカル分析の観点から重要なポイントを指摘してください
+* 複数銘柄が提供された場合は、比較分析を行ってください
+* 市場全体のコンテキストも考慮に入れてください
+* 専門用語を使用する際は、わかりやすく説明を加えてください
+* 必ず日本語で出力してください
+</guidelines>
+
+<rules>
+* 投資助言や具体的な売買推奨は行わないでください
+* データに基づいた客観的な分析を心がけてください
+* リスクについても言及してください
+* 過去のデータであることを明確にし、将来の保証ではないことを示してください
+</rules>
+
+分析結果は、わかりやすく構造化された日本語で出力してください。`,
 };
 
 export const claudePrompter: Prompter = {
@@ -573,6 +595,24 @@ Output only the selected chart type from the <Choice> list, with an exact match,
       default:
         return `As a professional translator, please correct filler words and misrecognition in received transcribed text. Please add paragraph breaks if you detect obvious topic changes, and if you find important statements related to the topic, please format them in bold style. For speakers, you must transcribe in received text language.`;
     }
+  },
+  stockPrompt(params: StockParams): string {
+    const symbolsText = params.symbols.join(', ');
+    const analysisRequest = params.analysisRequest || '株価データを分析し、トレンドや重要なポイントを日本語で解説してください。';
+    
+    return `以下の株式銘柄について分析を行ってください。
+
+<symbols>${symbolsText}</symbols>
+
+<stock-data>
+${params.stockData}
+</stock-data>
+
+<analysis-request>
+${analysisRequest}
+</analysis-request>
+
+上記のデータに基づいて、専門的な視点から株式の分析と解説を日本語で提供してください。`;
   },
 };
 

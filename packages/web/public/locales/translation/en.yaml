@@ -604,6 +604,10 @@ landing:
       content: Please illustrate a typical company expense production flow with colors.
     generate:
       context: >-
+    stock:
+      description: >-
+        Enter stock symbols to fetch real-time stock data and receive detailed AI-generated commentary in Japanese. Supports comprehensive understanding of market information including price movements, trading volume, and trend analysis.
+      title: Stock Information Analysis
         For a presentation, please organize in markdown format with chapters,
         each with a concise explanation.
       information: >-
@@ -871,6 +875,7 @@ navigation:
   agentChat: Agent Chat
   chat: Chat
   diagramGeneration: Diagram Generation
+  stock: Stock Information
   flowChat: Flow Chat
   home: Home
   imageGeneration: Image Generation
@@ -1551,3 +1556,26 @@ writer:
   tutorial: Tutorial
   tutorial_success: Tutorial loaded
   useAsTextEditor: Use as a Text Editor
+stock:
+  title: Stock Information Analysis
+  input_section: Stock Symbol Input
+  data_section: Stock Price Data
+  analysis_section: AI Analysis
+  symbols_label: Stock Symbols
+  symbols_placeholder: Enter stock symbols separated by commas (e.g., AAPL, GOOGL, MSFT)
+  analysis_request_label: Analysis Request (Optional)
+  analysis_request_placeholder: Enter specific analysis perspective or questions if any
+  clear: Clear
+  analyze: Analyze
+  fetching: Fetching data...
+  result_placeholder: Enter stock symbols and execute analysis to see AI commentary here
+  open: Open
+  high: High
+  low: Low
+  volume: Volume
+  timestamp: Updated
+  price: Current Price
+  change: Change
+  demo:
+    symbols: AAPL,GOOGL,MSFT
+    analysis_request: Please explain the trends and investment points of these stocks

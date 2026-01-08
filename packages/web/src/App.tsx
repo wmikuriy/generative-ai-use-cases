@@ -23,6 +23,7 @@ import {
   PiTreeStructure,
   PiNotebook,
   PiGraph,
+  PiChartLine,
 } from 'react-icons/pi';
 import { Outlet } from 'react-router-dom';
 import Drawer, { ItemProps } from './components/Drawer';
@@ -253,6 +254,14 @@ const App: React.FC = () => {
           label: t('navigation.diagramGeneration'),
           to: '/diagram',
           icon: <PiTreeStructure />,
+          display: 'usecase' as const,
+        }
+      : null,
+    enabled('stock')
+      ? {
+          label: t('navigation.stock'),
+          to: '/stock',
+          icon: <PiChartLine />,
           display: 'usecase' as const,
         }
       : null,

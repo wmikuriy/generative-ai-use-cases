@@ -46,6 +46,7 @@ import UseCaseBuilderMyUseCasePage from './pages/useCaseBuilder/UseCaseBuilderMy
 import { optimizePromptEnabled } from './hooks/useOptimizePrompt';
 import GenerateDiagramPage from './pages/GenerateDiagramPage.tsx';
 import WriterPage from './pages/WriterPage.tsx';
+import StockPage from './pages/StockPage.tsx';
 import useUseCases from './hooks/useUseCases';
 import { Toaster } from 'sonner';
 
@@ -241,6 +242,12 @@ const routes: RouteObject[] = [
     ? {
         path: '/agent-builder/:agentId',
         element: <AgentBuilderChatPage />,
+      }
+    : null,
+  enabled('stock')
+    ? {
+        path: '/stock',
+        element: <StockPage />,
       }
     : null,
   {
