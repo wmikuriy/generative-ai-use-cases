@@ -20,6 +20,7 @@ import {
   PiPenNib,
   PiMicrophoneBold,
   PiGraph,
+  PiChartLine,
 } from 'react-icons/pi';
 import AwsIcon from '../assets/aws.svg?react';
 import useInterUseCases from '../hooks/useInterUseCases';
@@ -38,6 +39,7 @@ import {
   VideoAnalyzerPageQueryParams,
   DiagramPageQueryParams,
   McpPageQueryParams,
+  StockPageQueryParams,
 } from '../@types/navigate';
 import queryString from 'query-string';
 import { MODELS } from '../hooks/useModel';
@@ -197,6 +199,14 @@ const LandingPage: React.FC = () => {
       content: t('landing.demo.diagram.content'),
     };
     navigate(`/diagram?${queryString.stringify(params)}`);
+  };
+
+  const demoStock = () => {
+    const params: StockPageQueryParams = {
+      symbols: t('stock.demo.symbols'),
+      analysisRequest: t('stock.demo.analysis_request'),
+    };
+    navigate(`/stock?${queryString.stringify(params)}`);
   };
 
   const demoMeetingMinutes = () => {
@@ -459,6 +469,14 @@ const LandingPage: React.FC = () => {
             onClickDemo={demoGenerateDiagram}
             icon={<PiTreeStructure />}
             description={t('landing.use_cases.diagram.description')}
+          />
+        )}
+        {enabled('stock') && (
+          <CardDemo
+            label={t('landing.use_cases.stock.title')}
+            onClickDemo={demoStock}
+            icon={<PiChartLine />}
+            description={t('landing.use_cases.stock.description')}
           />
         )}
       </div>

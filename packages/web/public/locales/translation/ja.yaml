@@ -501,6 +501,10 @@ landing:
       content: 会社の一般的な経費生産フローを色つきで図示してください。
     generate:
       context: >-
+    stock:
+      description: >-
+        株式銘柄のシンボルを入力すると、リアルタイムの株価データを取得し、AIが日本語で詳細な解説を提供します。価格変動、出来高、トレンド分析などを含む包括的な市場情報の理解をサポートします。
+      title: 株式情報解説
         Amazon Bedrock は、AI21 Labs、Anthropic、Cohere、Meta、Stability AI、Amazon
         などの大手 AI 企業が提供する高性能な基盤モデル (FM) を単一の API で選択できるフルマネージド型サービスです。 また、生成 AI
         アプリケーションの構築に必要な幅広い機能も備えているため、プライバシーとセキュリティを維持しながら開発を簡素化できます。 Amazon
@@ -717,6 +721,7 @@ navigation:
   agentChat: Agent チャット
   chat: チャット
   diagramGeneration: ダイアグラム生成
+  stock: 株式情報解説
   flowChat: Flow チャット
   home: ホーム
   imageGeneration: 画像生成
@@ -1265,3 +1270,26 @@ writer:
   tutorial: チュートリアル
   tutorial_success: チュートリアルを読み込みました
   useAsTextEditor: テキストエディタとして使用する
+stock:
+  title: 株式情報解説
+  input_section: 株式銘柄入力
+  data_section: 株価データ
+  analysis_section: AI解説
+  symbols_label: 株式銘柄シンボル
+  symbols_placeholder: 株式銘柄のシンボルをカンマ区切りで入力してください（例：AAPL, GOOGL, MSFT）
+  analysis_request_label: 解説リクエスト（オプション）
+  analysis_request_placeholder: 特定の分析視点や質問があれば入力してください
+  clear: クリア
+  analyze: 分析実行
+  fetching: データ取得中...
+  result_placeholder: 株式銘柄を入力して分析を実行すると、AIによる解説がここに表示されます
+  open: 始値
+  high: 高値
+  low: 安値
+  volume: 出来高
+  timestamp: 更新日時
+  price: 現在値
+  change: 変動
+  demo:
+    symbols: AAPL,GOOGL,MSFT
+    analysis_request: これらの銘柄のトレンドと投資のポイントを教えてください

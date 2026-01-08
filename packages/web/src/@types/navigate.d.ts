@@ -79,3 +79,8 @@ export type VideoAnalyzerPageQueryParams = BaseQueryParams & {
 export type DiagramPageQueryParams = BaseQueryParams & {
   content: string;
 };
+
+export type StockPageQueryParams = BaseQueryParams & {
+  symbols?: string;
+  analysisRequest?: string;
+};

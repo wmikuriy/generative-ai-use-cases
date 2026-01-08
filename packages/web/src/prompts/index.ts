@@ -70,6 +70,12 @@ export type MeetingMinutesParams = {
   customPrompt?: string;
 };
 
+export type StockParams = {
+  symbols: string[];
+  stockData: string;
+  analysisRequest?: string;
+};
+
 export type PromptListItem = {
   title: string;
   systemContext: string;
@@ -97,4 +103,5 @@ export interface Prompter {
   promptList(t: TFunction): PromptList;
   diagramPrompt(params: DiagramParams): string;
   meetingMinutesPrompt(params: MeetingMinutesParams): string;
+  stockPrompt(params: StockParams): string;
 }
